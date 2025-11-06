@@ -1,0 +1,27 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: VLESS-TCP
+    type: vless
+    server: 103.197.190.18
+    port: 443
+    uuid: c4c9ac12-74f4-4b22-97cf-2e6b9aaff84b
+    udp: true
+    tls: false
+    network: tcp
+    servername: ""
+    reality-opts: {}
+    client-fingerprint: chrome
+
+proxy-groups:
+  - name: AUTO
+    type: select
+    proxies:
+      - VLESS-TCP
+      - DIRECT
+
+rules:
+  - MATCH, AUTO
